@@ -6,6 +6,17 @@ A WordPress-based online store for building materials, construction tools, and e
 
 Building Tools Store is an e-commerce website designed and developed using WordPress and WooCommerce, with a focus on providing a user-friendly shopping experience and easy store management.
 
+## Screenshots
+
+### Homepage
+![Homepage](screenshots/homepage.webp)
+
+### Shop Page
+![Shop Page](screenshots/shop-page.webp)
+
+### Blog Section
+![Blog Section](screenshots/blog-section.webp)
+
 ## Features
 
 - Product catalog and category management

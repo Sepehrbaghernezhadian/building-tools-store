@@ -1,0 +1,38 @@
+/* ---------- دکمه‌ی حالت شب (هدر، سمت راست) ---------- */
+.bt-theme-btn{all:unset;box-sizing:border-box;position:absolute;right:24px;top:50%;transform:translateY(-50%);z-index:60;width:46px;height:46px;border-radius:12px;background:#f2f2f3;color:#111;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.bt-theme-btn:hover,.bt-theme-btn:focus-visible{background:#fff1d1;color:#b36f00;box-shadow:0 6px 16px rgba(245,160,0,.25)}
+.bt-theme-btn svg{width:22px;height:22px;display:block}
+.bt-theme-btn--fixed{position:fixed;top:70px;right:16px;transform:none;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+@media(max-width:921px){.bt-theme-btn{right:auto;left:62px}}
+@media(max-width:600px){.bt-theme-btn{left:58px;width:40px;height:40px;border-radius:10px}.bt-theme-btn svg{width:19px;height:19px}}
+
+/* ---------- حالت شب: کل صفحه مشکی می‌شود، عکس‌ها (و محصولات) دقیقاً با رنگ اصلی‌شان دیده می‌شوند ---------- */
+/* فقط invert کامل؛ بدون hue-rotate و بدون contrast. چون invert(1) دوباره با invert(1) دقیقاً به رنگ اصلی برمی‌گردد،
+   عکس محصولات هیچ کم‌رنگ یا بی‌روح نمی‌شوند (قبلاً hue-rotate + invert(.92) رنگ‌های زرد/آبی/قرمز را رنگ‌پریده می‌کرد). */
+html[data-bt-theme="dark"]{background:#f4f3f0;filter:invert(1)}
+html.bt-theme-anim{transition:filter .35s ease}
+/* معکوسِ دقیقِ فیلتر بالا */
+html[data-bt-theme="dark"] :is(img,video,iframe,canvas,picture,.bt-keep,.bt-dk,.bt-ink,.bt-bank3d-wrap,.bt-hdr-badge){filter:invert(1)}
+html[data-bt-theme="dark"] :is(.bt-keep,.bt-dk,.bt-ink) :is(img,video,iframe,canvas,picture,.bt-keep,.bt-dk,.bt-ink,.bt-bank3d-wrap,.bt-hdr-badge){filter:none}
+/* تصویر داخل <picture> دوبار معکوس نشود */
+html[data-bt-theme="dark"] picture img{filter:none}
+/* فوتر و بخش‌های بزرگِ تیره: مشکی */
+html[data-bt-theme="dark"] .bt-dk-lg{background:#000!important}
+/* ::before / ::after رنگی هم به رنگ اصلی برگردند */
+html[data-bt-theme="dark"] .bt-pb::before,html[data-bt-theme="dark"] .bt-pa::after{filter:invert(1)}
+
+/* ---------- لایه‌بندی حرفه‌ای حالت شب ----------
+   چون کل صفحه با invert(1) معکوس می‌شود، رنگ‌های این بخش «از قبل معکوس» نوشته شده‌اند (۲۵۵ منهای هر کانال).
+   رنگ نهایی روی صفحه: صفحه #0b0c0f | بخش‌ها #101217 | کارت‌ها #171a21 | عناصر داخل کارت #1e222b | فیلدها #0e1016 */
+html[data-bt-theme="dark"] :is(body,#page,#content,.site,.site-content,.ast-container,.bt-s0){background-color:#f4f3f0!important}
+html[data-bt-theme="dark"] .bt-s1{background-color:#efede8!important}
+html[data-bt-theme="dark"] .bt-s2{background-color:#e8e5de!important;border-color:#d5d1c7!important;box-shadow:0 10px 30px rgba(255,255,255,.4)!important}
+html[data-bt-theme="dark"] .bt-s3{background-color:#e1ddd4!important}
+html[data-bt-theme="dark"] .bt-bd{border-color:#d5d1c7!important}
+html[data-bt-theme="dark"] .bt-si{background-color:#f1efe9!important;border-color:#cbc6b9!important;color:#1f2430}
+html[data-bt-theme="dark"] .bt-si:focus{border-color:#0a5fff!important;box-shadow:0 0 0 3px rgba(10,95,255,.25)!important;outline:0}
+html[data-bt-theme="dark"] .bt-si::placeholder{color:#7d8696;opacity:1}
+
+/* هاور منو در حالت شب: نارنجی #d97706 از قبل معکوس شده تا بعد از فیلتر نارنجی دیده شود */
+html[data-bt-theme="dark"] .site-header .main-header-menu a:hover,html[data-bt-theme="dark"] .site-header .main-header-menu .menu-link:hover,html[data-bt-theme="dark"] .site-header .main-header-menu .current-menu-item>a:hover,html[data-bt-theme="dark"] .site-header .main-header-menu li:hover>a{color:#2688f9!important}
+html[data-bt-theme="dark"] .site-header .main-header-menu .current-menu-item>a,html[data-bt-theme="dark"] .site-header .main-header-menu .current_page_item>a,html[data-bt-theme="dark"] .site-header .main-header-menu .current-menu-ancestor>a,html[data-bt-theme="dark"] .site-header .main-header-menu .current-menu-parent>a{color:#2688f9!important}

@@ -1,0 +1,197 @@
+@font-face{font-family:"BT Vazirmatn";src:url(https://building-tools-sepehr.onrender.com/wp-content/plugins/bt-store-manager/assets/fonts/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+/* ---------- آیکون سبد خرید در هدر (سمت چپ) ---------- */
+.ast-site-header-cart,.ast-header-woo-cart{display:none!important}
+.bt-hdr-cart{position:absolute;left:24px;top:50%;transform:translateY(-50%);z-index:60;width:46px;height:46px;border-radius:12px;background:#f2f2f3;color:#111!important;display:flex;align-items:center;justify-content:center;text-decoration:none!important;transition:background .2s,color .2s,box-shadow .2s}
+.bt-hdr-cart:hover,.bt-hdr-cart:focus-visible{background:#fff1d1;color:#b36f00!important;box-shadow:0 6px 16px rgba(245,160,0,.25)}
+.bt-hdr-cart.has-items{background:#fff7e3;box-shadow:0 0 0 2px #f5a000}
+.bt-hdr-cart--fixed{position:fixed;top:70px;left:16px;transform:none;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.bt-hdr-badge{position:absolute;top:-7px;right:-7px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:#e53935;color:#fff;font:700 12px/21px "BT Vazirmatn",Vazirmatn,Tahoma,sans-serif;text-align:center;border:2px solid #fff}
+.bt-hdr-badge[hidden]{display:none}
+.bt-hdr-cart.has-items .bt-hdr-badge::after{content:"";position:absolute;inset:-5px;border-radius:999px;border:2px solid #e53935;animation:btPulse 1.6s ease-out infinite}
+@keyframes btPulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.bt-hdr-tip{position:absolute;top:calc(100% + 10px);left:0;white-space:nowrap;background:#172033;color:#fff;font:600 12px/1 "BT Vazirmatn",Vazirmatn,Tahoma,sans-serif;padding:9px 12px;border-radius:8px;opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .2s,transform .2s;display:none}
+.bt-hdr-cart.has-items .bt-hdr-tip{display:block}
+.bt-hdr-cart.has-items:hover .bt-hdr-tip,.bt-hdr-cart.has-items:focus-visible .bt-hdr-tip{opacity:1;transform:none}
+@media(max-width:600px){.bt-hdr-cart{left:10px;width:40px;height:40px;border-radius:10px}.bt-hdr-cart svg{width:21px;height:21px}}
+
+/* ---------- صفحه‌های سبد و پرداخت ---------- */
+body.bt-cart-page .entry-header,body.bt-cart-page .page-title,body.bt-cart-page #secondary,body.bt-cart-page .widget-area{display:none!important}
+body.bt-cart-page #content,body.bt-cart-page .site-content{padding:0!important}
+body.bt-cart-page .site-content>.ast-container,body.bt-cart-page #primary,body.bt-cart-page .site-main,body.bt-cart-page .entry-content,body.bt-cart-page .ast-article-single{display:block!important;float:none!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
+
+.bt-ca,.bt-ca *{box-sizing:border-box;font-family:"BT Vazirmatn",Vazirmatn,Tahoma,sans-serif!important}
+.bt-ca{direction:rtl;max-width:1160px;margin:0 auto;padding:40px 20px 80px;color:#172033}
+.bt-ca-loading{text-align:center;padding:60px 0;color:#667085}
+.bt-ca-h{font-size:32px!important;font-weight:800!important;margin:0 0 8px!important;color:#172033!important}
+.bt-ca-sub{color:#667085;margin:0 0 28px;line-height:2}
+.bt-ca-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.bt-ca-btn{display:inline-flex;justify-content:center;align-items:center;background:#f5a000;color:#172033!important;font-weight:800;font-size:15px;padding:13px 26px;border-radius:12px;text-decoration:none!important;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.bt-ca-btn:hover{background:#e58f00;transform:translateY(-2px)}
+.bt-ca-btn.full{width:100%}
+.bt-ca-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.bt-ca-link{display:block;text-align:center;margin-top:14px;color:#667085!important;text-decoration:none!important;font-size:14px}
+.bt-ca-link:hover{color:#d98600!important}
+
+/* لیست سبد */
+.bt-ca-list{display:flex;flex-direction:column;gap:14px}
+.bt-ca-img img{width:100%;height:100%;object-fit:contain;display:block}
+.bt-ca-name{font-weight:800;font-size:16px;line-height:1.8;color:#172033!important;text-decoration:none!important}
+.bt-ca-name:hover{color:#d98600!important}
+.bt-ca-unit{color:#8a919c;font-size:13px;margin-top:4px}
+.bt-ca-unit s{color:#b0b6c0;margin-left:6px}
+.bt-ca-line small,.bt-ca-srow small{color:#8a919c}
+
+/* خلاصه */
+.bt-ca-sum{position:sticky;top:90px;background:#fff;border:1px solid #eceef1;border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(20,32,55,.07)}
+.bt-ca-sum h3{margin:0 0 16px!important;font-size:18px!important;font-weight:800!important}
+.bt-ca-srow,.bt-ca-mini{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed #e5e7eb;font-size:14px;color:#4b5565}
+.bt-ca-mini em{font-style:normal;color:#8a919c}
+.bt-ca-srow.save{color:#067647}
+.bt-ca-srow.total{border:0;font-size:16px;color:#172033;font-weight:800;padding:16px 0 18px}
+.bt-ca-srow.total b{font-size:20px}
+
+/* خالی / موفق */
+.bt-ca-empty,.bt-ca-done{text-align:center;background:#f7f8fa;border-radius:20px;padding:60px 20px}
+.bt-ca-empty-ic{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#a0a6b0;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.bt-ca-empty-ic svg{width:34px;height:34px}
+.bt-ca-empty h2,.bt-ca-done h2{margin:0 0 8px!important;font-size:24px!important;font-weight:800!important}
+.bt-ca-empty p,.bt-ca-done p{color:#667085;margin:0 0 18px;line-height:2}
+.bt-ca-done{background:#ecfdf3}
+.bt-ca-done-ic{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:#12b76a;color:#fff;font-size:40px;line-height:76px}
+
+/* فرم پرداخت */
+.bt-co-main{display:flex;flex-direction:column;gap:20px;min-width:0}
+.bt-ca-card{background:#fff;border:1px solid #eceef1;border-radius:18px;padding:24px;box-shadow:0 6px 22px rgba(20,32,55,.05);position:relative}
+.bt-ca-card h3{display:flex;align-items:center;gap:10px;margin:0 0 18px!important;font-size:18px!important;font-weight:800!important}
+.bt-ca-card h3 i{width:28px;height:28px;border-radius:50%;background:#f5a000;color:#172033;font-style:normal;font-size:14px;display:flex;align-items:center;justify-content:center}
+.bt-ca-card label{display:block;font-size:14px;font-weight:600;color:#344054;margin-bottom:14px}
+.bt-ca-card input[type=text],.bt-ca-card input[type=tel],.bt-ca-card textarea,.bt-ca-card input[type=file]{display:block;width:100%;margin-top:7px;padding:12px 14px;border:1.5px solid #e5e7eb;border-radius:12px;font-size:15px;background:#fff;color:#172033;transition:border-color .2s,box-shadow .2s}
+.bt-ca-card input:focus,.bt-ca-card textarea:focus{outline:0;border-color:#f5a000;box-shadow:0 0 0 4px rgba(245,160,0,.15)}
+.bt-co-msg{border-radius:10px;padding:12px 16px;margin:0 0 14px;font-size:14px;line-height:2}
+.bt-co-msg[hidden]{display:none}
+.bt-co-msg.err{background:#fef2f2;color:#b42318;border:1px solid #fecdca}
+.bt-co-msg.ok{background:#ecfdf3;color:#067647;border:1px solid #abefc6}
+
+/* قاب پرداخت + کارت بلو */
+.bt-pay-frame{border:2px dashed #f5a000;border-radius:22px;padding:24px;background:linear-gradient(135deg,#fffaf0,#fff);display:flex;flex-direction:column;gap:22px;align-items:center}
+.bt-pay-warn{background:#fef2f2;color:#b42318;border-radius:12px;padding:16px 20px;font-weight:700}
+.bt-bank{position:absolute;inset:0;width:100%;height:100%;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:22px 24px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#1747e8 0%,#2f7bff 50%,#7b5cff 100%);box-shadow:0 22px 44px rgba(23,71,232,.38),0 0 0 6px rgba(47,123,255,.12)}
+.bt-bank::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12);top:-110px;left:-70px}
+.bt-bank::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08);bottom:-90px;right:-50px}
+.bt-bank>*{position:relative;z-index:1}
+.bt-bank-top{display:flex;justify-content:space-between;align-items:center;direction:ltr}
+.bt-bank-logo{font-size:34px;font-weight:900;font-style:italic;letter-spacing:-1px;font-family:Arial,Helvetica,sans-serif!important}
+.bt-bank-chip{width:48px;height:36px;border-radius:8px;background:linear-gradient(135deg,#ffe29a,#d9a441);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:2px;padding:5px;direction:ltr}
+.bt-bank-chip i{background:rgba(120,80,0,.35);border-radius:2px}
+.bt-bank-num{font-size:clamp(18px,4.6vw,25px);font-weight:700;letter-spacing:2px;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.25);font-variant-numeric:tabular-nums}
+.bt-bank-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.bt-bank-bot small{display:block;font-size:11px;opacity:.8;margin-bottom:3px}
+.bt-bank-bot strong{font-size:16px;font-weight:800}
+.bt-bank-name{font-size:14px;font-weight:700;opacity:.95}
+.bt-pay-rows{width:100%;display:flex;flex-direction:column;gap:10px}
+.bt-pay-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #f1e3bf;border-radius:12px;padding:12px 14px;font-size:14px}
+.bt-pay-row span{color:#667085;flex:0 0 auto}
+.bt-pay-row b{flex:1;text-align:left;font-size:15px;color:#172033;word-break:break-word}
+.bt-pay-row.amount{background:#172033;border-color:#172033}
+.bt-pay-row.amount span{color:#cbd5e1}
+.bt-pay-row.amount b{color:#ffc24d;font-size:17px}
+.bt-copy{flex:0 0 auto;border:0;background:#f5a000;color:#172033;font-weight:800;font-size:12px;padding:8px 14px;border-radius:8px;cursor:pointer;transition:background .2s}
+.bt-copy:hover{background:#e58f00}
+.bt-copy.ok{background:#12b76a;color:#fff}
+.bt-pay-note{width:100%;margin:0;font-size:13px;line-height:2;color:#667085;text-align:center}
+
+@media(max-width:900px){
+  .bt-ca-grid{grid-template-columns:1fr}
+  .bt-ca-sum{position:static}
+}
+@media(max-width:600px){
+  .bt-ca{padding:24px 14px 56px}
+  .bt-ca-h{font-size:25px!important}
+  .bt-ca-card{padding:18px}
+  .bt-pay-frame{padding:16px}
+}
+
+/* چرخش سه‌بعدی کارت */
+.bt-bank3d-wrap{width:100%;max-width:400px;perspective:1100px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.bt-bank3d{position:relative;width:100%;aspect-ratio:1.586;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .55s cubic-bezier(.22,.8,.25,1)}
+.bt-bank3d.drag{cursor:grabbing;transition:none}
+.bt-bank-hint{margin:0;font-size:12px;color:#8a919c;text-align:center}
+@media(prefers-reduced-motion:reduce){.bt-bank3d{transition:none}}
+
+/* ---------- ردیف کالا در سبد (مرتب و بدون تداخل با استایل قالب) ---------- */
+.bt-ca .bt-ca-row{display:grid;grid-template-columns:88px minmax(0,1fr) auto 140px 42px;gap:18px;align-items:center;background:#fff;border:1px solid #eceef1;border-radius:16px;padding:16px 18px;box-shadow:0 4px 18px rgba(20,32,55,.05);overflow:hidden}
+.bt-ca .bt-ca-img{width:88px;height:88px;border-radius:12px;background:#f4f5f7;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.bt-ca .bt-ca-info{min-width:0}
+.bt-ca .bt-ca-qty{display:inline-flex;align-items:stretch;border:1.5px solid #e5e7eb;border-radius:12px;overflow:hidden;background:#fff;height:42px}
+.bt-ca .bt-ca-qty span{min-width:44px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;border-inline:1.5px solid #e5e7eb}
+.bt-ca .bt-ca-qty button{all:unset;box-sizing:border-box;width:40px;height:100%;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;color:#172033;background:#f9fafb;cursor:pointer;transition:background .2s,color .2s;font-family:Arial,sans-serif}
+.bt-ca .bt-ca-qty button:hover{background:#fff1d1;color:#b36f00}
+.bt-ca .bt-ca-qty button:focus-visible{outline:2px solid #f5a000;outline-offset:-2px}
+.bt-ca .bt-ca-line{text-align:left;font-size:15px;white-space:nowrap}
+.bt-ca .bt-ca-rm{all:unset;box-sizing:border-box;width:42px;height:42px;border-radius:12px;border:1.5px solid #e5e7eb;background:#fff;color:#98a2b3;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.bt-ca .bt-ca-rm:hover,.bt-ca .bt-ca-rm:focus-visible{background:#fef2f2;border-color:#fecdca;color:#d92d20}
+
+/* پشت کارت بلو: همان کارت آبی با نام صاحب کارت */
+.bt-bank-back{background:linear-gradient(135deg,#1747e8 0%,#2f7bff 50%,#7b5cff 100%);transform:rotateY(180deg)}
+.bt-bank-bname{font-size:14px;font-weight:700;opacity:.95;direction:rtl}
+.bt-bank-owner{text-align:center}
+.bt-bank-owner small{display:block;font-size:12px;opacity:.8;margin-bottom:6px}
+.bt-bank-owner strong{font-size:clamp(20px,5vw,27px);font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.25)}
+.bt-bank-backfoot{direction:ltr;font-size:24px;font-weight:900;font-style:italic;opacity:.9;font-family:Arial,Helvetica,sans-serif!important}
+
+@media(max-width:700px){
+  .bt-ca .bt-ca-row{grid-template-columns:72px minmax(0,1fr) auto;grid-template-areas:"img info rm" "qty qty line";gap:14px 12px;padding:14px}
+  .bt-ca .bt-ca-img{grid-area:img;width:72px;height:72px}
+  .bt-ca .bt-ca-info{grid-area:info}
+  .bt-ca .bt-ca-rm{grid-area:rm;align-self:start;justify-self:end}
+  .bt-ca .bt-ca-qty{grid-area:qty;justify-self:start}
+  .bt-ca .bt-ca-line{grid-area:line;align-self:center}
+}
+
+.bt-bank3d>.bt-bank{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- پیگیری سفارش ---------- */
+.bt-tr-form{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;background:#fff;border:1px solid #eceef1;border-radius:18px;padding:22px;box-shadow:0 6px 22px rgba(20,32,55,.05);margin-bottom:22px}
+.bt-tr-form label{display:block;font-size:14px;font-weight:600;color:#344054}
+.bt-tr-form input{display:block;width:100%;margin-top:7px;padding:12px 14px;border:1.5px solid #e5e7eb;border-radius:12px;font-size:15px;background:#fff;color:#172033}
+.bt-tr-form input:focus{outline:0;border-color:#f5a000;box-shadow:0 0 0 4px rgba(245,160,0,.15)}
+.bt-tr-form .bt-ca-btn{height:48px}
+.bt-tr-msg{background:#fef2f2;color:#b42318;border:1px solid #fecdca;border-radius:12px;padding:14px 18px;line-height:2;margin-bottom:18px}
+.bt-tr-msg[hidden]{display:none}
+.bt-tr-card{padding:26px}
+.bt-tr-head{display:flex;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:22px;margin-bottom:26px;border-bottom:1px dashed #e5e7eb}
+.bt-tr-head small{display:block;color:#8a919c;font-size:12px;margin-bottom:4px}
+.bt-tr-head strong{font-size:17px;font-weight:800}
+.bt-tr-chip{margin-right:auto;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:800;background:#fff7e3;color:#b36f00}
+.bt-tr-chip.st-confirmed,.bt-tr-chip.st-delivered{background:#ecfdf3;color:#067647}
+.bt-tr-chip.st-preparing{background:#eff4ff;color:#1d4ed8}
+.bt-tr-chip.st-shipped{background:#f4f3ff;color:#6941c6}
+.bt-tr-chip.st-canceled{background:#fef3f2;color:#b42318}
+.bt-tl{display:flex;list-style:none;margin:0 0 22px;padding:0}
+.bt-tl li{flex:1;position:relative;text-align:center;padding-top:54px;font-size:13px;font-weight:600;color:#98a2b3;min-width:0}
+.bt-tl li::before{content:attr(data-n);position:absolute;top:0;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;background:#f2f4f7;border:2px solid #e5e7eb;color:#98a2b3;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;z-index:1}
+.bt-tl li::after{content:"";position:absolute;top:20px;right:50%;width:100%;height:3px;background:#e5e7eb}
+.bt-tl li:last-child::after{display:none}
+.bt-tl li.done{color:#172033}
+.bt-tl li.done::before{background:#f5a000;border-color:#f5a000;color:#172033}
+.bt-tl li.on::after{background:#f5a000}
+.bt-tl li.cur{color:#b36f00}
+.bt-tl li.cur::before{border-color:#f5a000;color:#b36f00;background:#fff;box-shadow:0 0 0 6px rgba(245,160,0,.18)}
+.bt-tr-note{background:#f7f8fa;border-radius:12px;padding:14px 18px;color:#4b5565;line-height:2;margin:0 0 18px}
+.bt-tr-ship{display:flex;justify-content:space-between;gap:12px;background:#f4f3ff;color:#4a2fa8;border-radius:12px;padding:14px 18px;margin-bottom:18px}
+.bt-tr-cancel{background:#fef3f2;color:#b42318;border-radius:12px;padding:16px 18px;line-height:2;margin-bottom:18px;font-weight:700}
+.bt-tr-items{margin-top:8px}
+@media(max-width:700px){
+  .bt-tr-form{grid-template-columns:1fr}
+  .bt-tr-card{padding:18px}
+  .bt-tr-chip{margin-right:0}
+  .bt-tl{flex-direction:column}
+  .bt-tl li{text-align:right;padding:9px 58px 22px 0;min-height:62px}
+  .bt-tl li::before{left:auto;right:0;top:0;transform:none}
+  .bt-tl li::after{top:44px;right:20px;width:3px;height:calc(100% - 44px)}
+}
+
+/* ---------- صفحه‌ی فروشگاه: حذف عنوان/نوار تکراریِ بالای بخش اصلی (فقط یکی بماند) ---------- */
+body.bt-shop-page .entry-header,body.bt-shop-page .page-title,body.bt-shop-page .ast-archive-description,body.bt-shop-page .ast-breadcrumbs-wrapper,body.bt-shop-page .ast-title-bar-wrap{display:none!important}
+body.bt-shop-page #content,body.bt-shop-page .site-content{padding-top:0!important}
